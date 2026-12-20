@@ -17,7 +17,7 @@ if command -v systemctl >/dev/null; then
 	systemctl enable battery_swap_fix.service
 	systemctl start battery_swap_fix.service
 elif command -v runit >/dev/null; then
-	cp -r "$DIR/battery_swap_fix" /etc/sv/
+	cp -R "$DIR/battery_swap_fix" /etc/sv/
 	chmod +x /etc/sv/battery_swap_fix/run
 
 	# Enable service
