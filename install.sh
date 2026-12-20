@@ -28,7 +28,11 @@ elif command -v runit >/dev/null; then
 	chmod +x /etc/sv/battery_swap_fix/run
 
 	# Enable service
-	ln -fs /etc/sv/battery_swap_fix /var/service/
+	if [ -d /var/service/ ]; then
+		ln -fs /etc/sv/battery_swap_fix /var/service/
+	else
+		ln -fs /etc/sv/battery_swap_fix /etc/runit/runsvdir/default/
+	fi
 else
 	echo Unsupported init system, you must manually configure battery_swap_fix.sh to autostart
 fi
